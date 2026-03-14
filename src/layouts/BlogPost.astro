@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  </head>
+  <body>
+    <Header />
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <article>
+        <a href="/blog" class="inline-flex items-center gap-1 text-sm text-indigo/60 dark:text-white/50 hover:text-amber transition-colors no-underline mb-8">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to articles
+        </a>
+
+        <div class="glass rounded-2xl overflow-hidden">
+          {heroImage && (
+            <Image width={1020} height={510} src={heroImage} alt="" class="w-full h-64 sm:h-80 object-cover" />
+          )}
+          <div class="p-6 sm:p-10">
+            <div class="mb-8">
+              <p class="text-sm text-indigo/50 dark:text-white/40 mb-3">
+                <FormattedDate date={pubDate} />
+                {updatedDate && (
+                  <span class="italic ml-2">
+                    (Updated: <FormattedDate date={updatedDate} />)
+                  </span>
+                )}
+              </p>
+              <h1 class="text-3xl sm:text-4xl font-bold text-indigo dark:text-white leading-tight">
+                {title}
+              </h1>
+            </div>
+            <hr class="border-indigo/10 dark:border-white/10 mb-8" />
+            <div class="prose">
+              <slot />
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+title: "Linear Systems in Traffic Flow"
+description: "How linear algebra models the flow of vehicles through urban intersections."
+pubDate: "2026-03-01"
+heroImage: "../../assets/blog-placeholder-1.jpg"
+---
+
+import MathBreakdown from '../../components/MathBreakdown.astro';
+
+Every day, millions of vehicles navigate complex urban road networks. Behind the scenes, traffic engineers rely on systems of linear equations to model, predict, and optimize the flow of cars through intersections. What looks like chaos from behind the wheel is, mathematically, a solvable system of constraints.
+
+## Why Linear Algebra?
+
+At every intersection, a fundamental conservation law applies: the number of vehicles entering must equal the number of vehicles leaving. This principle transforms a sprawling network of roads into a set of linear equations, each representing one junction. The unknowns are the traffic flows along each road segment, and the constants come from observed counts at entry and exit points.
+
+## A Three-Intersection Example
+
+Consider three intersections connected by road segments with unknown flow rates x₁, x₂, and x₃ (measured in vehicles per hour). External counts tell us how many cars enter and leave the network at each boundary road.
+
+Suppose field measurements give us the following constraints based on the conservation principle at each intersection:
+
+- **Intersection A:** 300 vehicles enter from the west; traffic splits into x₁ heading south and x₂ heading east. So x₁ + x₂ = 300.
+- **Intersection B:** x₂ vehicles arrive from the west and 200 enter from the north, all flowing out as x₃ heading east. So x₂ + 200 = x₃.
+- **Intersection C:** x₁ vehicles arrive from the north, and x₃ vehicles arrive from the west. Together, 500 vehicles exit. So x₁ + x₃ = 500.
+
+<MathBreakdown title="Step 1: Write the system of equations">
+  From our intersection analysis we have three equations:
+
+  - (1) x₁ + x₂ = 300
+  - (2) x₂ + 200 = x₃, which rearranges to -x₂ + x₃ = 200
+  - (3) x₁ + x₃ = 500
+</MathBreakdown>
+
+<MathBreakdown title="Step 2: Solve by substitution">
+  From equation (1): x₂ = 300 - x₁
+
+  Substitute into equation (2): x₃ = x₂ + 200 = (300 - x₁) + 200 = 500 - x₁
+
+  Substitute into equation (3): x₁ + (500 - x₁) = 500, which gives 500 = 500.
+
+  This is always true, meaning we have infinitely many solutions parameterized by x₁. The system has one degree of freedom. We can choose any value of x₁ between 0 and 300 and get a valid traffic flow.
+
+  For example, setting x₁ = 100 yields x₂ = 200 and x₃ = 400.
+</MathBreakdown>
+
+<MathBreakdown title="Step 3: Interpret the solution">
+  With x₁ = 100, x₂ = 200, x₃ = 400:
+
+  - The southbound road from A carries 100 vehicles/hour.
+  - The eastbound road from A to B carries 200 vehicles/hour.
+  - The eastbound road from B carries 400 vehicles/hour, the busiest segment.
+
+  Engineers would allocate longer green-light phases to the x₃ segment and might consider adding a lane to accommodate the higher volume. The free parameter x₁ lets planners explore trade-offs between routes.
+</MathBreakdown>
+
+## Real-World Applications
+
+Modern traffic systems scale this approach to hundreds of intersections, using matrix methods and computer solvers. The same mathematical framework also powers network analysis in electrical circuits, fluid dynamics, and supply chain logistics. Linear algebra, far from being an abstract classroom exercise, keeps our cities moving.

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <!-- Hero -->
+      <section class="text-center py-16 sm:py-24">
+        <h1 class="text-4xl sm:text-6xl font-bold text-indigo dark:text-white mb-6 tracking-tight">
+          Polyglot Logic Archive
+        </h1>
+        <p class="text-lg sm:text-xl text-indigo/60 dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
+          {SITE_DESCRIPTION}
+        </p>
+        <div class="mt-8">
+          <a
+            href="/blog"
+            class="inline-block px-6 py-3 rounded-xl bg-indigo dark:bg-amber text-white dark:text-indigo-dark font-semibold hover:opacity-90 transition-opacity no-underline"
+          >
+            Browse Articles
+          </a>
+        </div>
+      </section>
+
+      <!-- Latest Posts -->
+      <section class="pb-16">
+        <h2 class="text-2xl font-bold text-indigo dark:text-amber-light mb-8">Latest Posts</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <a
+              href={`/blog/${post.id}/`}
+              class="group glass rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform no-underline"
+            >
+              {post.data.heroImage && (
+                <Image
+                  width={720}
+                  height={360}
+                  src={post.data.heroImage}
+                  alt=""
+                  class="w-full h-48 object-cover"
+                />
+              )}
+              <div class="p-5">
+                <p class="text-xs text-indigo/50 dark:text-white/40 mb-2">
+                  <FormattedDate date={post.data.pubDate} />
+                </p>
+                <h3 class="text-lg font-semibold text-indigo dark:text-white group-hover:text-amber transition-colors">
+                  {post.data.title}
+                </h3>
+                <p class="mt-2 text-sm text-indigo/60 dark:text-white/50 line-clamp-2">
+                  {post.data.description}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>

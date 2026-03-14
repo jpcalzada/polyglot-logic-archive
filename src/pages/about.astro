@@ -1,0 +1,49 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`About | ${SITE_TITLE}`} description="About the Polyglot Logic Archive." />
+  </head>
+  <body>
+    <Header />
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div class="glass rounded-2xl p-6 sm:p-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-indigo dark:text-white mb-6">About This Archive</h1>
+        <div class="prose">
+          <p>
+            The Polyglot Logic Archive is a space for interdisciplinary exploration at the crossroads
+            of mathematics, literature, and language. Here, a system of linear equations can illuminate
+            the flow of city traffic just as readily as a close reading can reveal the hidden structures
+            within a novel.
+          </p>
+          <p>
+            This archive is built on the conviction that intellectual boundaries are artificial.
+            The same rigor that drives a mathematical proof can sharpen literary analysis, and the
+            nuance required to compare pronoun systems across Romance languages mirrors the precision
+            of formal logic.
+          </p>
+          <p>
+            Each article is an exercise in crossing boundaries: from algebra to urban planning,
+            from oral history to narrative theory, from French grammar to Spanish pragmatics.
+            Whether you are a mathematician curious about language, a linguist drawn to formal
+            systems, or a reader who resists easy categorization, this archive is for you.
+          </p>
+          <h2>The Format</h2>
+          <p>
+            Posts combine expository writing with interactive elements. Mathematical derivations
+            use collapsible step-by-step breakdowns so you can follow at your own pace. Comparative
+            analyses use structured tables. Literary discussions draw on primary texts with direct
+            quotation. Every post aims to be accessible without sacrificing depth.
+          </p>
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

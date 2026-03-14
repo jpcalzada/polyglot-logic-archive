@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, '');
+const hrefClean = href.replace(/\/$/, '');
+const isActive = hrefClean === pathname || (hrefClean !== '' && pathname.startsWith(hrefClean));
+---
+
+<a
+  href={href}
+  class:list={[
+    'px-3 py-2 rounded-lg text-sm font-medium transition-colors no-underline',
+    isActive
+      ? 'bg-indigo/10 dark:bg-amber/10 text-indigo dark:text-amber'
+      : 'text-indigo/70 dark:text-white/70 hover:text-amber dark:hover:text-amber hover:bg-amber/10',
+  ]}
+>
+  <slot />
+</a>
